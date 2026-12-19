@@ -6,13 +6,13 @@ A production-style GenAI agent that converts social conversations into qualified
 
 ---
 
-## Demo
+### Demo
 
-📽️ [Watch the Demo →](https://drive.google.com/file/d/1U3Z3mYb9LdJvOzaiC3GfeTpJ_obqdk7S/view?usp=sharing)
+ [Watch the Demo →](https://drive.google.com/file/d/1U3Z3mYb9LdJvOzaiC3GfeTpJ_obqdk7S/view?usp=sharing)
 
 ---
 
-## Overview
+### Overview
 
 AutoStream Agent simulates a real-world lead generation assistant for AutoStream, a fictional SaaS platform for automated video editing.
 
@@ -20,7 +20,7 @@ The agent understands user intent, answers product queries using a knowledge bas
 
 ---
 
-## Agent Reasoning & Flow
+### Agent Reasoning & Flow
 
 The agent is designed as a **stateful multi-step workflow**, not a simple chatbot. Each turn passes through a deliberate pipeline:
 
@@ -96,7 +96,7 @@ This sequencing is enforced by the LangGraph workflow state — not ad-hoc condi
 
 ---
 
-## Example Conversation
+### Example Conversation
 
 ```
 User:   Hi, tell me about your pricing.
