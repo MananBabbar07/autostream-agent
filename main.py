@@ -1,39 +1,55 @@
 from app.agent import build_graph
 
-graph = build_graph()
 
-state = {
-    "messages": [],
-    "intent": "",
-    "name": "",
-    "email": "",
-    "platform": "",
-    "stage": ""   # 👈 IMPORTANT
-}
+def main() -> None:
+    graph = build_graph()
 
-print("AutoStream AI Agent (type 'exit' to quit)\n")
+    state = {
+        "messages": [],
+        "intent": "",
+        "name": "",
+        "email": "",
+        "platform": "",
+        "stage": "",
+    }
 
-while True:
-    user_input = input("You: ")
-    if user_input.lower() == "exit":
-        break
+    print("AutoStream AI Agent (type 'exit' or 'quit' to quit)\n")
 
-    # 🚨 If in lead collection → treat input as slot value
-    if state.get("stage") == "lead_collection":
+    while True:
+        try:
+            user_input = input("You: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nBot: Goodbye!")
+            break
 
-        if not state.get("name"):
-            state["name"] = user_input
+        if not user_input:
+            continue
 
-        elif not state.get("email"):
-            state["email"] = user_input
+        if user_input.lower() in {"exit", "quit"}:
+            print("Bot: Goodbye!")
+            break
 
-        elif not state.get("platform"):
-            state["platform"] = user_input
+        # If in lead collection, treat input as the next missing slot value
+        if state.get("stage") == "lead_collection":
+            if not state.get("name"):
+                state["name"] = user_input
+            elif not state.get("email"):
+                state["email"] = user_input
+            elif not state.get("platform"):
+                state["platform"] = user_input
+        else:
+            state["messages"].append(user_input)
 
-    else:
-        state["messages"].append(user_input)
+        # Run agent safely
+        try:
+            state = graph.invoke(state)
+        except Exception as exc:
+            print(f"Bot: Something went wrong while processing your request: {exc}")
+            continue
 
-    # Run agent
-    state = graph.invoke(state)
+        if state.get("messages"):
+            print("Bot:", state["messages"][-1])
 
-    print("Bot:", state["messages"][-1])
+
+if __name__ == "__main__":
+    main()
