@@ -2,18 +2,26 @@
   "pricing": {
     "basic": {
       "price": "$29/month",
+      "billing": "Monthly subscription, cancel anytime",
       "videos": "10 videos/month",
-      "resolution": "720p"
+      "resolution": "720p",
+      "features": ["Standard video editing", "Email support"]
     },
     "pro": {
       "price": "$79/month",
+      "billing": "Monthly subscription, cancel anytime",
       "videos": "Unlimited videos",
       "resolution": "4K",
-      "features": ["AI captions"]
+      "features": ["AI captions", "Priority rendering", "24/7 support"]
     }
   },
   "policies": {
     "refund": "No refunds after 7 days",
-    "support": "24/7 support available only on Pro plan"
+    "cancellation": "Subscriptions can be canceled anytime before the next billing cycle",
+    "support": "24/7 support available only on Pro plan; Basic plan includes standard email support"
+  },
+  "general": {
+    "product": "AutoStream AI",
+    "supported_platforms": ["YouTube", "Instagram", "LinkedIn", "TikTok"]
   }
 }

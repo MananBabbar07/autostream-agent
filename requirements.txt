@@ -1,4 +1,7 @@
-langchain
-langgraph
-langchain-openai
-python-dotenv
+# Core LLM & Agent Orchestration
+langchain>=0.3.0,<1.0.0
+langgraph>=0.2.0,<1.0.0
+langchain-openai>=0.2.0,<1.0.0
+
+# Environment variable loading
+python-dotenv>=1.0.0,<2.0.0
