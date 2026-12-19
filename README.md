@@ -119,7 +119,7 @@ Agent:  Got it. Which platform do you primarily create on?
 
 User:   YouTube
 
-✅ Lead captured: Manan | manan@gmail.com | YouTube
+ Lead captured: Manan | manan@gmail.com | YouTube
 ```
 
 ---
